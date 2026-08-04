@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RedSegura · Reportes colaborativos del transporte</title>
+    <meta
+      name="description"
+      content="Reportá y mirá en tiempo real unidades llenas, accidentes, demoras, robos, objetos perdidos y fallas de accesibilidad en el transporte público."
+    />
+    <meta property="og:title" content="RedSegura · Reportes colaborativos del transporte" />
+    <meta
+      property="og:description"
+      content="Sistema de seguridad colaborativa: los pasajeros reportan y todos lo ven al instante."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">🛡️</div>
+          <div>
+            <h1>RedSegura</h1>
+            <p class="muted sm">Seguridad colaborativa del transporte</p>
+          </div>
+        </div>
+        <div class="glass live">
+          <span class="dot"></span>
+          <span class="muted sm">En vivo · <strong id="lastHour">0</strong> reportes en la última hora</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="glass card rise">
+          <h2>Lo que ve un pasajero, lo ven todos.</h2>
+          <p class="muted">
+            Reportá unidades llenas, accidentes, demoras, robos, objetos perdidos o problemas de
+            accesibilidad. Cada reporte aparece al instante en el mural de la comunidad.
+          </p>
+          <div class="chips" id="heroChips"></div>
+        </div>
+        <div class="glass card rise center">
+          <div>
+            <p class="bignum" id="total">0</p>
+            <p class="muted sm">reportes activos de la comunidad</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <form class="glass card form" id="reportForm">
+          <h3>Nuevo reporte</h3>
+          <p class="muted xs">Anónimo y en segundos.</p>
+          <div class="typegrid" id="typeGrid"></div>
+
+          <label class="field">
+            <span class="muted xs">Línea o unidad</span>
+            <select id="line"></select>
+          </label>
+          <label class="field">
+            <span class="muted xs">Parada / estación</span>
+            <select id="station"></select>
+          </label>
+          <label class="field">
+            <span class="muted xs">Detalle (opcional)</span>
+            <textarea id="note" rows="3" maxlength="240" placeholder="Contá qué está pasando…"></textarea>
+          </label>
+
+          <button class="primary" type="submit">Publicar reporte</button>
+        </form>
+
+        <section>
+          <div class="chips filters" id="filters"></div>
+          <ul class="feed" id="feed"></ul>
+        </section>
+      </div>
+    </main>
+
+    <div class="glass toast" id="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
